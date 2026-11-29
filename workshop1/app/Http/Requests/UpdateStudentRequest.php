@@ -14,16 +14,19 @@ class UpdateStudentRequest extends FormRequest
 
     public function rules(): array
     {
+        $sometimes = $this->isMethod('patch') ? ['sometimes'] : [];
+
         return [
-            'name'          => 'required|string|max:255',
-            'email'         => [
+            'name' => [...$sometimes, 'required', 'string', 'max:255'],
+            'email' => [
+                ...$sometimes,
                 'required', 'email', 'max:255',
                 Rule::unique('students', 'email')
                     ->ignore($this->route('student')),
             ],
-            'phone'         => 'required|string|max:20',
-            'address'       => 'nullable|string|max:500',
-            'date_of_birth' => 'nullable|date',
+            'phone' => [...$sometimes, 'required', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'date_of_birth' => ['nullable', 'date'],
         ];
     }
 }
