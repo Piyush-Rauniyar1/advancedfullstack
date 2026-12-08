@@ -250,11 +250,7 @@
     </style>
 </head>
 <body>
-    <nav>
-        <a href="{{ route('students.index') }}" class="brand">🎓 Training Institute</a>
-        <a href="{{ route('students.index') }}">Students</a>
-        <a href="{{ route('courses.index') }}">Courses</a>
-    </nav>
+    <x-navbar />
 
     <div class="page-wrapper">
         @if(session('success'))
