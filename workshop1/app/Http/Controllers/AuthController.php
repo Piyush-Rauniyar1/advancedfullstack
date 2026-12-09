@@ -54,7 +54,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/courses');
+        return redirect('/courses')->with('success', 'Welcome, '.$user->name.'! Your account has been created successfully.');
     }
 
     public function logout(Request $request)
