@@ -79,6 +79,10 @@ class TaskController extends Controller
 
         $task->delete();
 
+        if ($request->ajax()) {
+            return response()->noContent();
+        }
+
         return redirect()->route('tasks.index')->with('success', 'Task deleted successfully!');
     }
 }
