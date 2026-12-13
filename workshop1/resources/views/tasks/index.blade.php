@@ -51,5 +51,5 @@
 <x-modal id="task-modal" />
 
 @push('scripts')
-<script src="{{asset('js/fetch-demo.js')}}"></script>
+<script src="{{asset('js/tasks.js')}}"></script>
 @endpush
