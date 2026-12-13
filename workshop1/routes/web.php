@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,4 +21,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::resource('students', StudentController::class);
     Route::resource('courses', CourseController::class);
+    Route::resource('tasks', TaskController::class);
+    Route::get('/tasks/{task}/delete', [TaskController::class, 'delete'])->name('delete');
 });
