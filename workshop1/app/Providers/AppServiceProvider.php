@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Course;
+use App\Models\Task;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -24,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('manage-course', function (User $user, Course $course): bool {
             return $user->role === 'admin' || $user->id === $course->user_id;
+        });
+
+        Gate::define('manage-tasks', function (User $user, Task $task): bool {
+            return $user->role === 'admin' || $user->id === $task->user_id;
         });
     }
 }
