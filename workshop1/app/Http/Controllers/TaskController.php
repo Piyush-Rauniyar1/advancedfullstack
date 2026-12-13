@@ -66,6 +66,13 @@ class TaskController extends Controller
         return redirect()->route('tasks.show', $task)->with('success', 'Task updated successfully!');
     }
 
+    public function delete(Task $task)
+    {
+        Gate::authorize('manage-tasks', $task);
+
+        return view('tasks.partials.delete-confirmation', compact('task'));
+    }
+
     public function destroy(Request $request, Task $task)
     {
         Gate::authorize('manage-tasks', $task);
