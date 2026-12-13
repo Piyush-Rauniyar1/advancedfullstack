@@ -9,6 +9,8 @@
         <a href="{{ route('tasks.create') }}" class="btn btn-primary">+ Add Task</a>
     </div>
 
+    <x-searchbar id="search" placeholder="Search tasks..." />
+
     <table>
         <thead>
             <tr>
