@@ -10,9 +10,19 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
-        $tasks = $request->user()->role === 'admin'
-            ? Task::latest()->get()
-            : $request->user()->tasks()->latest()->get();
+        $query = $request->user()->role === 'admin'
+            ? Task::latest()
+            : $request->user()->tasks()->latest();
+
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%'.$request->search.'%');
+        }
+
+        $tasks = $query->get();
+
+        if ($request->ajax()) {
+            return response()->json($tasks);
+        }
 
         return view('tasks.index', compact('tasks'));
     }
