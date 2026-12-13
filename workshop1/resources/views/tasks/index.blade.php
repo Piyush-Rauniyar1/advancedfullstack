@@ -32,12 +32,7 @@
                         <div class="actions">
                             <a href="{{ route('tasks.show', $task) }}" class="btn btn-outline">View</a>
                             <a href="{{ route('tasks.edit', $task) }}" class="btn btn-secondary">Edit</a>
-                            <form action="{{ route('tasks.destroy', $task) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger"
-                                    onclick="return confirm('Delete this task?')">Delete</button>
-                            </form>
+                            <button class="btn btn-danger" data-id="{{$task->id}}" onclick="openDeleteModal(this)">Delete</button>
                         </div>
                     </td>
                 </tr>
@@ -52,6 +47,8 @@
     </table>
 </div>
 @endsection
+
+<x-modal id="task-modal" />
 
 @push('scripts')
 <script src="{{asset('js/fetch-demo.js')}}"></script>
