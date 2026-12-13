@@ -52,3 +52,7 @@
     </table>
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{asset('js/fetch-demo.js')}}"></script>
+@endpush
