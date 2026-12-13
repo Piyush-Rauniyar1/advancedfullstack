@@ -57,3 +57,103 @@ async function confirmDelete(button) {
         button.textContent = "Yes, Delete";
     }
 }
+
+const searchInput = document.getElementById("search");
+
+let controller = null;
+let timeoutId;
+
+searchInput.addEventListener("input", () => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(searchTaskRequest, 300);
+});
+
+async function searchTaskRequest() {
+    if (controller) controller.abort();
+    controller = new AbortController();
+
+    const searchTerm = searchInput.value;
+    const params = new URLSearchParams({ search: searchTerm });
+
+    const options = {
+        headers: {
+            Accept: "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+        },
+        signal: controller.signal,
+    };
+
+    try {
+        const response = await fetch(`/tasks?${params}`, options);
+        if (!response.ok)
+            throw new Error("Server responded with: " + response.status);
+        const tasks = await response.json();
+        renderTable(tasks);
+    } catch {
+        console.log("Error occurred");
+    }
+}
+
+function renderTable(tasks) {
+    const tbody = document.querySelector("table tbody");
+    tbody.innerHTML = "";
+
+    if (tasks.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    <div class="empty-state">
+                        <h3>No tasks found</h3>
+                        <p>Try a different search term.</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tasks.forEach((task) => {
+        const statusLabel = formatStatus(task.status);
+        const dueDate = task.due_date ? formatDate(task.due_date) : "Not set";
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td><strong>${escapeHtml(task.title)}</strong></td>
+            <td>
+                <span class="badge badge-${escapeHtml(task.status)}">
+                    ${escapeHtml(statusLabel)}
+                </span>
+            </td>
+            <td>${dueDate}</td>
+            <td>
+                <div class="actions">
+                    <a href="/tasks/${task.id}" class="btn btn-outline">View</a>
+                    <a href="/tasks/${task.id}/edit" class="btn btn-secondary">Edit</a>
+                    <button class="btn btn-danger" data-id="${task.id}" onclick="openDeleteModal(this)">
+                        Delete
+                    </button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+function formatStatus(status) {
+    const text = status.replace(/_/g, " ");
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function formatDate(dateString) {
+    return new Date(dateString).toLocaleDateString("en-US", {
+        month: "short",
+        day: "2-digit",
+        year: "numeric",
+    });
+}
+
+function escapeHtml(value) {
+    const div = document.createElement("div");
+    div.textContent = value ?? "";
+    return div.innerHTML;
+}
