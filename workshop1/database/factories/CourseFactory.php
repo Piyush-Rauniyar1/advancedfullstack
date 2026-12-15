@@ -1,0 +1,31 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Course;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<Course>
+ */
+class CourseFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'name' => ucwords(fake()->words(3, true)),
+            'description' => fake()->sentence(10),
+            'duration' => fake()->numberBetween(4, 48),
+            'fee' => fake()->randomFloat(2, 50, 1000),
+            'difficulty' => fake()->randomElement(['Easy', 'Medium', 'Hard']),
+            'is_active' => fake()->boolean(80),
+            'user_id' => User::factory(),
+        ];
+    }
+}
