@@ -9,6 +9,15 @@
         <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Add Course</a>
     </div>
 
+    <div class="form-group">
+        <label for="course-search">Search Courses</label>
+        <input
+            type="search"
+            id="course-search"
+            placeholder="Search by course name..."
+        >
+    </div>
+
     <table>
         <thead>
             <tr>
@@ -21,7 +30,7 @@
                 <th>Actions</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="course-results">
             @forelse($courses as $course)
                 <tr>
                     <td>{{ $course->id }}</td>
