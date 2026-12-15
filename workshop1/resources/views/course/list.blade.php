@@ -18,6 +18,8 @@
         >
     </div>
 
+    <div id="course-search-error" class="error-box" style="display:none;" role="alert"></div>
+
     <table>
         <thead>
             <tr>
@@ -68,4 +70,110 @@
         </tbody>
     </table>
 </div>
+
+<script>
+    const searchInput = document.querySelector('#course-search');
+    const courseResults = document.querySelector('#course-results');
+    const courseSearchError = document.querySelector('#course-search-error');
+    let searchTimeout = null;
+    let courseController = null;
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showCourseError(message) {
+        courseSearchError.textContent = message;
+        courseSearchError.style.display = 'block';
+    }
+
+    function clearCourseError() {
+        courseSearchError.textContent = '';
+        courseSearchError.style.display = 'none';
+    }
+
+    function buildTableRow(course) {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
+        const activeBadge = course.is_active
+            ? '<span class="badge badge-yes">Yes</span>'
+            : '<span class="badge badge-no">No</span>';
+
+        return `
+            <tr>
+                <td>${escapeHtml(course.id)}</td>
+                <td>${escapeHtml(course.name)}</td>
+                <td>${escapeHtml(course.duration)}</td>
+                <td>£${Number(course.fee).toFixed(2)}</td>
+                <td>${escapeHtml(course.difficulty)}</td>
+                <td>${activeBadge}</td>
+                <td>
+                    <div class="actions">
+                        <a href="/courses/${encodeURIComponent(course.id)}" class="btn btn-info">View</a>
+                        <a href="/courses/${encodeURIComponent(course.id)}/edit" class="btn btn-warning">Edit</a>
+                        <form action="/courses/${encodeURIComponent(course.id)}" method="POST" onsubmit="return confirm('Delete this course?')">
+                            <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+
+    async function searchCourses(search) {
+        if (courseController) {
+            courseController.abort();
+        }
+        courseController = new AbortController();
+        clearCourseError();
+
+        const params = new URLSearchParams({ search });
+        const url = `{{ route('courses.search') }}?${params.toString()}`;
+
+        try {
+            const response = await fetch(url, {
+                headers: { 'Accept': 'application/json' },
+                signal: courseController.signal,
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server returned status ${response.status}`);
+            }
+
+            const courses = await response.json();
+
+            if (!Array.isArray(courses) || courses.length === 0) {
+                courseResults.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align:center; color:var(--muted); padding:2rem;">
+                            No courses found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            courseResults.innerHTML = courses.map(buildTableRow).join('');
+        } catch (error) {
+            if (error.name === 'AbortError') {
+                return;
+            }
+            showCourseError('Unable to load courses right now. Please try again.');
+        }
+    }
+
+    searchInput.addEventListener('input', function () {
+        const query = this.value;
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            searchCourses(query);
+        }, 300);
+    });
+</script>
 @endsection
