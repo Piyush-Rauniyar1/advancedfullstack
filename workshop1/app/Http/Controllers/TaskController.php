@@ -21,6 +21,10 @@ class TaskController extends Controller
         $tasks = $query->get();
 
         if ($request->ajax()) {
+            if ($request->header('Accept') === 'text/html') {
+                return view('tasks.partials.grid', compact('tasks'));
+            }
+
             return response()->json($tasks);
         }
 
