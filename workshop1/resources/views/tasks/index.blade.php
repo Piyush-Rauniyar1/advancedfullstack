@@ -3,55 +3,21 @@
 @section('title', 'Tasks')
 
 @section('content')
-<div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h1 style="margin-bottom:0;">Tasks</h1>
-        <a href="{{ route('tasks.create') }}" class="btn btn-primary">+ Add Task</a>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="min-w-0 flex-auto sm:max-w-md [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-slate-300 [&_input]:bg-white [&_input]:px-4 [&_input]:py-2">
+            <label for="search" class="sr-only">Search tasks</label>
+            <x-searchbar id="search" placeholder="Search tasks..." />
+        </div>
+        <a href="{{ route('tasks.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700">+ Add Task</a>
     </div>
 
-    <x-searchbar id="search" placeholder="Search tasks..." />
+    <div id="task-grid" aria-live="polite" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        @include('tasks.partials.grid')
+    </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Status</th>
-                <th>Due Date</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($tasks as $task)
-                <tr>
-                    <td><strong>{{ $task->title }}</strong></td>
-                    <td>
-                        <span class="badge badge-{{ $task->status }}">
-                            {{ ucfirst(str_replace('_', ' ', $task->status)) }}
-                        </span>
-                    </td>
-                    <td>{{ $task->due_date ? $task->due_date->format('M d, Y') : 'Not set' }}</td>
-                    <td>
-                        <div class="actions">
-                            <a href="{{ route('tasks.show', $task) }}" class="btn btn-outline">View</a>
-                            <a href="{{ route('tasks.edit', $task) }}" class="btn btn-secondary">Edit</a>
-                            <button class="btn btn-danger" data-id="{{$task->id}}" onclick="openDeleteModal(this)">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4" style="text-align:center; color:var(--muted); padding:2rem;">
-                        No tasks found.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</div>
+    <x-modal id="task-modal" />
 @endsection
 
-<x-modal id="task-modal" />
-
 @push('scripts')
-<script src="{{asset('js/tasks.js')}}"></script>
+    <script src="{{ asset('js/tasks.js') }}"></script>
 @endpush
