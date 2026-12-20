@@ -8,8 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
         :root {
             --primary:      #6366f1;
             --primary-dark: #4f46e5;
@@ -29,48 +27,6 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-        }
-
-        /* ── Navbar ── */
-        nav {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            height: 60px;
-            box-shadow: 0 2px 8px rgba(99,102,241,.3);
-        }
-        nav .brand {
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: #fff;
-            text-decoration: none;
-            margin-right: auto;
-            letter-spacing: .5px;
-        }
-        nav a {
-            color: rgba(255,255,255,.85);
-            text-decoration: none;
-            padding: 0.45rem 1rem;
-            border-radius: 6px;
-            font-size: .9rem;
-            font-weight: 500;
-            transition: background .2s, color .2s;
-        }
-        nav a:hover {
-            background: rgba(255,255,255,.18);
-            color: #fff;
-        }
-
-        /* ── Page wrapper ── */
-        .page-wrapper {
-            max-width: 1100px;
-            margin: 2.5rem auto;
-            padding: 0 1.5rem;
         }
 
         /* ── Card ── */
@@ -251,15 +207,22 @@
         .detail-list .key { font-weight: 600; color: var(--muted); }
     </style>
 </head>
-<body>
-    <x-navbar />
+<body class="bg-slate-50 text-slate-800">
+    <div class="min-h-screen md:flex">
+        <x-navbar />
 
-    <div class="page-wrapper">
-        @if(session('success'))
-            <div class="flash-success">{{ session('success') }}</div>
-        @endif
+        <div class="min-w-0 flex-1">
+            <header class="border-b border-slate-200 bg-white px-4 py-5 text-xl font-bold md:px-8">
+                @yield('title', 'Training Institute')
+            </header>
+            <main class="p-4 md:p-8">
+                @if(session('success'))
+                    <div class="flash-success">{{ session('success') }}</div>
+                @endif
 
-        @yield('content')
+                @yield('content')
+            </main>
+        </div>
     </div>
     @stack('scripts')
 </body>
