@@ -3,54 +3,35 @@
 @section('title', 'Edit Course')
 
 @section('content')
-<div class="card" style="max-width:600px;">
-    <h1>Edit Course</h1>
+<div class="mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="mb-6 text-2xl font-bold tracking-tight">Edit Course</h1>
 
-    @include('partials.errors')
-
-    <form action="{{ route('courses.update', $course) }}" method="POST">
+    <form class="space-y-5" action="{{ route('courses.update', $course) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name', $course->name) }}">
-        </div>
+        <x-form-input label="Name" name="name" type="text" :value="old('name', $course->name)" />
 
-        <div class="form-group">
-            <label for="description">Description</label>
-            <textarea id="description" name="description">{{ old('description', $course->description) }}</textarea>
-        </div>
+        <x-form-textarea label="Description" name="description">{{ old('description', $course->description) }}</x-form-textarea>
 
-        <div class="form-group">
-            <label for="duration">Duration (weeks)</label>
-            <input type="number" id="duration" name="duration" value="{{ old('duration', $course->duration) }}">
-        </div>
+        <x-form-input label="Duration (weeks)" name="duration" type="number" :value="old('duration', $course->duration)" />
 
-        <div class="form-group">
-            <label for="fee">Fee (£)</label>
-            <input type="number" step="0.01" id="fee" name="fee" value="{{ old('fee', $course->fee) }}">
-        </div>
+        <x-form-input label="Fee (£)" name="fee" type="number" step="0.01" :value="old('fee', $course->fee)" />
 
-        <div class="form-group">
-            <label for="difficulty">Difficulty</label>
-            <select id="difficulty" name="difficulty">
-                @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                    <option value="{{ $level }}"
-                        {{ old('difficulty', $course->difficulty ?? '') === $level ? 'selected' : '' }}>
-                        {{ $level }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
+        <x-form-select label="Difficulty" name="difficulty">
+            @foreach(['Easy', 'Medium', 'Hard'] as $level)
+                <option :value="$level"
+                    {{ old('difficulty', $course->difficulty ?? '') === $level ? 'selected' : '' }}>
+                    {{ $level }}
+                </option>
+            @endforeach
+        </x-form-select>
 
-        <div class="form-group">
-            <div class="form-check">
-                <input type="hidden" name="is_active" value="0">
-                <input type="checkbox" id="is_active" name="is_active" value="1"
+        <div class="flex items-center gap-2">
+            <input type="hidden" name="is_active" value="0">
+            <input class="size-4 accent-blue-600" type="checkbox" id="is_active" name="is_active" value="1"
                     {{ old('is_active', $course->is_active ?? true) ? 'checked' : '' }}>
-                <label for="is_active" style="margin-bottom:0; cursor:pointer;">Active</label>
-            </div>
+            <label for="is_active" class="cursor-pointer text-sm font-medium">Active</label>
         </div>
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
