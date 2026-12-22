@@ -16,9 +16,9 @@
         <li><span class="key">Age</span><span>{{ $student->age ?? 'Not available' }}</span></li>
     </ul>
 
-    <div style="display:flex; gap:1rem; margin-top:1.5rem; align-items:center;">
-        <a href="{{ route('students.edit', $student) }}" class="btn btn-warning">Edit Student</a>
-        <a href="{{ route('students.index') }}" class="back-link">← Back to Students</a>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="{{ route('students.edit', $student) }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">Edit Student</a>
+        <a href="{{ route('students.index') }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">← Back to Students</a>
     </div>
 </div>
 @endsection
