@@ -6,7 +6,7 @@
 <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
         <h1 style="margin-bottom:0;">Courses</h1>
-        <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Add Course</a>
+        <a href="{{ route('courses.create') }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">+ Add Course</a>
     </div>
 
     <div class="form-group">
@@ -48,13 +48,13 @@
                         @endif
                     </td>
                     <td>
-                        <div class="actions">
-                            <a href="{{ route('courses.show', $course) }}" class="btn btn-info">View</a>
-                            <a href="{{ route('courses.edit', $course) }}" class="btn btn-warning">Edit</a>
+                        <div class="flex items-center gap-1">
+                            <a href="{{ route('courses.show', $course) }}" class="rounded-md px-3 py-2 font-medium text-blue-700 hover:bg-blue-50">View</a>
+                            <a href="{{ route('courses.edit', $course) }}" class="rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">Edit</a>
                             <form action="{{ route('courses.destroy', $course) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-danger"
+                                <button type="submit" class="cursor-pointer rounded-md px-3 py-2 font-medium text-red-700 hover:bg-red-50"
                                     onclick="return confirm('Delete this course?')">Delete</button>
                             </form>
                         </div>
@@ -112,13 +112,13 @@
                 <td>${escapeHtml(course.difficulty)}</td>
                 <td>${activeBadge}</td>
                 <td>
-                    <div class="actions">
-                        <a href="/courses/${encodeURIComponent(course.id)}" class="btn btn-info">View</a>
-                        <a href="/courses/${encodeURIComponent(course.id)}/edit" class="btn btn-warning">Edit</a>
+                    <div class="flex items-center gap-1">
+                        <a href="/courses/${encodeURIComponent(course.id)}" class="rounded-md px-3 py-2 font-medium text-blue-700 hover:bg-blue-50">View</a>
+                        <a href="/courses/${encodeURIComponent(course.id)}/edit" class="rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">Edit</a>
                         <form action="/courses/${encodeURIComponent(course.id)}" method="POST" onsubmit="return confirm('Delete this course?')">
                             <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
                             <input type="hidden" name="_method" value="DELETE">
-                            <button type="submit" class="btn btn-danger">Delete</button>
+                            <button type="submit" class="cursor-pointer rounded-md px-3 py-2 font-medium text-red-700 hover:bg-red-50">Delete</button>
                         </form>
                     </div>
                 </td>
