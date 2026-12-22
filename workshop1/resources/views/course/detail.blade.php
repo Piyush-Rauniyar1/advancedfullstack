@@ -3,23 +3,23 @@
 @section('title', 'Course Details')
 
 @section('content')
-<div class="card" style="max-width:600px;">
-    <h1>Course Details</h1>
+<div class="mx-auto w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="mb-6 text-2xl font-bold tracking-tight">Course Details</h1>
 
-    <ul class="detail-list">
-        <li><span class="key">ID</span><span>{{ $course->id }}</span></li>
-        <li><span class="key">Name</span><span>{{ $course->name }}</span></li>
-        <li><span class="key">Description</span><span>{{ $course->description }}</span></li>
-        <li><span class="key">Duration</span><span>{{ $course->duration }} weeks</span></li>
-        <li><span class="key">Fee</span><span>£{{ number_format($course->fee, 2) }}</span></li>
-        <li><span class="key">Difficulty</span><span>{{ $course->difficulty }}</span></li>
+    <ul class="grid grid-cols-1 gap-5 border-y border-slate-200 py-6 font-medium wrap-anywhere md:grid-cols-2">
+        <li><span class="mb-1 block text-sm font-normal text-slate-500">ID</span><span>{{ $course->id }}</span></li>
+        <li><span class="mb-1 block text-sm font-normal text-slate-500">Name</span><span>{{ $course->name }}</span></li>
+        <li><span class="mb-1 block text-sm font-normal text-slate-500">Description</span><span>{{ $course->description }}</span></li>
+        <li><span class="mb-1 block text-sm font-normal text-slate-500">Duration</span><span>{{ $course->duration }} weeks</span></li>
+        <li><span class="mb-1 block text-sm font-normal text-slate-500">Fee</span><span>£{{ number_format($course->fee, 2) }}</span></li>
+        <li><span class="mb-1 block text-sm font-normal text-slate-500">Difficulty</span><span>{{ $course->difficulty }}</span></li>
         <li>
-            <span class="key">Active</span>
+            <span class="mb-1 block text-sm font-normal text-slate-500">Active</span>
             <span>
                 @if($course->is_active)
-                    <span class="badge badge-yes">Yes</span>
+                    <span class="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-800">Yes</span>
                 @else
-                    <span class="badge badge-no">No</span>
+                    <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">No</span>
                 @endif
             </span>
         </li>
