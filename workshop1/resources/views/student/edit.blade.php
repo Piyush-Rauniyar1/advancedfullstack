@@ -3,40 +3,22 @@
 @section('title', 'Edit Student')
 
 @section('content')
-<div class="card" style="max-width:600px;">
-    <h1>Edit Student</h1>
+<div class="mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="mb-6 text-2xl font-bold tracking-tight">Edit Student</h1>
 
-    @include('partials.errors')
-
-    <form action="{{ route('students.update', $student) }}" method="POST">
+    <form class="space-y-5" action="{{ route('students.update', $student) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name', $student->name) }}">
-        </div>
+        <x-form-input label="Name" name="name" type="text" :value="old('name', $student->name)" />
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email', $student->email) }}">
-        </div>
+        <x-form-input label="Email" name="email" type="email" :value="old('email', $student->email)" />
 
-        <div class="form-group">
-            <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" value="{{ old('phone', $student->phone) }}">
-        </div>
+        <x-form-input label="Phone" name="phone" type="text" :value="old('phone', $student->phone)" />
 
-        <div class="form-group">
-            <label for="address">Address</label>
-            <textarea id="address" name="address">{{ old('address', $student->address) }}</textarea>
-        </div>
+        <x-form-textarea label="Address" name="address">{{ old('address', $student->address) }}</x-form-textarea>
 
-        <div class="form-group">
-            <label for="date_of_birth">Date of Birth</label>
-            <input type="date" id="date_of_birth" name="date_of_birth"
-                value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}">
-        </div>
+        <x-form-input label="Date of Birth" name="date_of_birth" type="date" :value="old('date_of_birth', $student->date_of_birth?->format('Y-m-d'))" />
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button type="submit" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">Update Student</button>
