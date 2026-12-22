@@ -25,9 +25,9 @@
         </li>
     </ul>
 
-    <div style="display:flex; gap:1rem; margin-top:1.5rem; align-items:center;">
-        <a href="{{ route('courses.edit', $course) }}" class="btn btn-warning">Edit Course</a>
-        <a href="{{ route('courses.index') }}" class="back-link">← Back to Courses</a>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="{{ route('courses.edit', $course) }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">Edit Course</a>
+        <a href="{{ route('courses.index') }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">← Back to Courses</a>
     </div>
 </div>
 @endsection
