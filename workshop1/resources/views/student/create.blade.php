@@ -3,38 +3,21 @@
 @section('title', 'Create Student')
 
 @section('content')
-<div class="card" style="max-width:600px;">
-    <h1>Create Student</h1>
+<div class="mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="mb-6 text-2xl font-bold tracking-tight">Create Student</h1>
 
-    @include('partials.errors')
-
-    <form action="{{ route('students.store') }}" method="POST">
+    <form class="space-y-5" action="{{ route('students.store') }}" method="POST">
         @csrf
 
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Full name">
-        </div>
+        <x-form-input label="Name" name="name" type="text" :value="old('name')" placeholder="Full name" />
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="student@example.com">
-        </div>
+        <x-form-input label="Email" name="email" type="email" :value="old('email')" placeholder="student@example.com" />
 
-        <div class="form-group">
-            <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" value="{{ old('phone') }}" placeholder="Phone number">
-        </div>
+        <x-form-input label="Phone" name="phone" type="text" :value="old('phone')" placeholder="Phone number" />
 
-        <div class="form-group">
-            <label for="address">Address</label>
-            <textarea id="address" name="address" placeholder="Home address">{{ old('address') }}</textarea>
-        </div>
+        <x-form-textarea label="Address" name="address" placeholder="Home address">{{ old('address') }}</x-form-textarea>
 
-        <div class="form-group">
-            <label for="date_of_birth">Date of Birth</label>
-            <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        </div>
+        <x-form-input label="Date of Birth" name="date_of_birth" type="date" :value="old('date_of_birth')" />
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button type="submit" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">Create Student</button>
