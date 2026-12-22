@@ -6,7 +6,7 @@
 <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
         <h1 style="margin-bottom:0;">Students</h1>
-        <a href="{{ route('students.create') }}" class="btn btn-primary">+ Add Student</a>
+        <a href="{{ route('students.create') }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">+ Add Student</a>
     </div>
 
     <div class="form-group">
@@ -39,7 +39,7 @@
         <button
             type="button"
             id="student-previous"
-            class="btn btn-secondary"
+            class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
             disabled
         >
             Previous
@@ -52,7 +52,7 @@
         <button
             type="button"
             id="student-next"
-            class="btn btn-secondary"
+            class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
             disabled
         >
             Next
@@ -111,13 +111,13 @@
                     <td>${escapeHtml(student.email)}</td>
                     <td>${escapeHtml(student.phone)}</td>
                     <td>
-                        <div class="actions">
-                            <a href="/students/${encodeURIComponent(student.id)}" class="btn btn-info">View</a>
-                            <a href="/students/${encodeURIComponent(student.id)}/edit" class="btn btn-warning">Edit</a>
+                        <div class="flex items-center gap-1">
+                            <a href="/students/${encodeURIComponent(student.id)}" class="rounded-md px-3 py-2 font-medium text-blue-700 hover:bg-blue-50">View</a>
+                            <a href="/students/${encodeURIComponent(student.id)}/edit" class="rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">Edit</a>
                             <form action="/students/${encodeURIComponent(student.id)}" method="POST" onsubmit="return confirm('Delete this student?')">
                                 <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn btn-danger">Delete</button>
+                                <button type="submit" class="cursor-pointer rounded-md px-3 py-2 font-medium text-red-700 hover:bg-red-50">Delete</button>
                             </form>
                         </div>
                     </td>
