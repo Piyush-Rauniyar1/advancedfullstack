@@ -3,48 +3,25 @@
 @section('title', 'Register')
 
 @section('content')
-<div class="card">
-    <h1>Register</h1>
+<div class="mx-auto w-full my-auto max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="mb-6 text-2xl font-bold tracking-tight">Register</h1>
 
-    @if($errors->any())
-        <div class="error-box">
-            <h3>Please fix the following errors:</h3>
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <form action="{{ route('register') }}" method="POST">
+    <form class="space-y-5" action="{{ route('register') }}" method="POST">
         @csrf
 
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}" required>
-        </div>
+        <x-form-input label="Name" name="name" type="text" :value="old('name')" required />
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" required>
-        </div>
+        <x-form-input label="Email" name="email" type="email" :value="old('email')" required />
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
-        </div>
+        <x-form-input label="Password" name="password" type="password" required />
 
-        <div class="form-group">
-            <label for="password_confirmation">Confirm Password</label>
-            <input type="password" id="password_confirmation" name="password_confirmation" required>
-        </div>
+        <x-form-input label="Confirm Password" name="password_confirmation" type="password" required />
 
         <button type="submit" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700 w-full">Register</button>
     </form>
 
-    <p style="margin-top:1rem;">
-        <a href="{{ route('login') }}">Already have an account? Login</a>
+    <p class="mt-5 text-center text-sm">
+        <a class="font-medium text-blue-700 hover:underline" href="{{ route('login') }}">Already have an account? Login</a>
     </p>
 </div>
 @endsection
