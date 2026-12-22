@@ -3,60 +3,68 @@
 @section('title', 'Students')
 
 @section('content')
-<div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h1 style="margin-bottom:0;">Students</h1>
+<div class="min-w-0">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight">Students</h1>
+            <p class="mt-1 text-sm text-slate-600">Find student records and update contact details.</p>
+        </div>
         <a href="{{ route('students.create') }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">+ Add Student</a>
     </div>
 
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search students..."
-        >
-    </div>
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="p-4 sm:p-5">
+            <label class="sr-only" for="student-search">Search Students</label>
+            <input
+                type="search"
+                class="block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none sm:max-w-sm"
+                id="student-search"
+                placeholder="Search students..."
+            >
+        </div>
 
-    <div id="student-fetch-error" class="error-box" style="display:none;" role="alert"></div>
+        <div id="student-fetch-error" class="mx-4 mb-4 hidden rounded-lg bg-red-50 p-3 text-red-700" role="alert"></div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Students">
+            <table class="w-full min-w-[720px] text-left text-sm whitespace-nowrap [&_td]:px-5 [&_td]:py-4 [&_td:nth-child(2)]:font-semibold [&_th]:px-5 [&_th]:py-3">
+                <thead class="border-y border-slate-200 bg-slate-50 text-xs tracking-wide text-slate-600 uppercase">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700 [&_tr:hover]:bg-slate-50" id="student-table-body">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
 
-    <div id="student-pagination" style="display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem;">
-        <button
-            type="button"
-            id="student-previous"
-            class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled
-        >
-            Previous
-        </button>
+        <div id="student-pagination" class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 p-4">
+            <button
+                type="button"
+                id="student-previous"
+                class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled
+            >
+                Previous
+            </button>
 
-        <span id="student-page" style="font-size:.9rem; font-weight:600; color:var(--muted);">
-            Page 1
-        </span>
+            <span id="student-page" class="text-sm font-medium text-slate-600">
+                Page 1
+            </span>
 
-        <button
-            type="button"
-            id="student-next"
-            class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled
-        >
-            Next
-        </button>
+            <button
+                type="button"
+                id="student-next"
+                class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled
+            >
+                Next
+            </button>
+        </div>
     </div>
 </div>
 
@@ -93,7 +101,7 @@
         if (!Array.isArray(data.students) || data.students.length === 0) {
             return `
                 <tr>
-                    <td colspan="5" style="text-align:center; color:var(--muted); padding:2rem;">
+                    <td colspan="5" class="text-center text-slate-500">
                         No students found.
                     </td>
                 </tr>
