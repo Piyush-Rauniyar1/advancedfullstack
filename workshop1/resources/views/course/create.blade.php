@@ -19,7 +19,7 @@
 
         <x-form-select label="Difficulty" name="difficulty">
             @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                <option :value="$level"
+                <option value="{{ $level }}"
                     {{ old('difficulty', $course->difficulty ?? '') === $level ? 'selected' : '' }}>
                     {{ $level }}
                 </option>
@@ -29,7 +29,7 @@
         <div class="flex items-center gap-2">
             <input type="hidden" name="is_active" value="0">
             <input class="size-4 accent-blue-600" type="checkbox" id="is_active" name="is_active" value="1"
-                    {{ old('is_active', $course->is_active ?? true) ? 'checked' : '' }}>
+                {{ old('is_active', $course->is_active ?? true) ? 'checked' : '' }}>
             <label for="is_active" class="cursor-pointer text-sm font-medium">Active</label>
         </div>
 
