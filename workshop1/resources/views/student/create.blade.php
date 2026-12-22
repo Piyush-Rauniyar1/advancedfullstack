@@ -36,9 +36,9 @@
             <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}">
         </div>
 
-        <div style="display:flex; gap:1rem; align-items:center; margin-top:.5rem;">
-            <button type="submit" class="btn btn-primary">Create Student</button>
-            <a href="{{ route('students.index') }}" class="back-link">← Back to Students</a>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button type="submit" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-700">Create Student</button>
+            <a href="{{ route('students.index') }}" class="inline-flex cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">← Back to Students</a>
         </div>
     </form>
 </div>
